@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react"
-import { useParams } from "react-router-dom"
+import { useParams, useNavigate } from "react-router-dom"
 import type { Employee } from "../types"
 import { getEmployee, updateEmployee } from "../services/api"
 import Avatar from "../components/Avatar"
@@ -9,6 +9,7 @@ import { useToast } from "../context/ToastContext"
 
 function EmployeeProfile() {
   const { id } = useParams()
+  const navigate = useNavigate()
 
   const [employee, setEmployee] = useState<Employee | null>(null)
   const [loading, setLoading] = useState(true)
@@ -91,7 +92,29 @@ function EmployeeProfile() {
   }
 
   return (
-    <section className="bg-white rounded-xl shadow p-6">
+    <section className="bg-white rounded-xl shadow p-6 dark:bg-slate-800 dark:text-white">
+      <div className="mb-6">
+        <button
+          onClick={() => navigate("/employees")}
+          className="flex items-center gap-2 text-gray-600 hover:text-gray-900 dark:text-gray-300 dark:hover:text-white font-medium transition-colors"
+        >
+          <svg
+            className="h-5 w-5"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={2}
+              d="M10 19l-7-7m0 0l7-7m-7 7h18"
+            />
+          </svg>
+          Back to Employees
+        </button>
+      </div>
+
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center gap-4">
           <Avatar name={employee.name} />
