@@ -1,1 +1,72 @@
 @import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Global theme adaptations when dark mode is active */
+.dark {
+  color-scheme: dark;
+}
+
+/* Turn white card backgrounds dark in dark mode */
+.dark .bg-white:not([class*="dark:bg-"]) {
+  background-color: var(--color-slate-800) !important;
+}
+
+/* Turn light grey backgrounds (badges, cancel buttons) dark in dark mode */
+.dark .bg-gray-100:not([class*="dark:bg-"]) {
+  background-color: var(--color-slate-700) !important;
+}
+
+/* Make dark text colors readable in dark mode */
+.dark .text-gray-800,
+.dark .text-gray-700,
+.dark .text-gray-900 {
+  color: var(--color-slate-200) !important;
+}
+
+.dark .text-black {
+  color: var(--color-white) !important;
+}
+
+/* Enhance contrast of grey subtitles/helper text */
+.dark .text-gray-500 {
+  color: var(--color-slate-400) !important;
+}
+
+/* Prevent bright backgrounds on row hover in tables */
+.dark .hover\:bg-gray-50:hover:not([class*="dark:hover:bg-"]) {
+  background-color: var(--color-slate-700) !important;
+}
+
+/* Prevent bright backgrounds on hover for grey buttons (like cancel/ghost buttons) */
+.dark .hover\:bg-gray-200:hover:not([class*="dark:hover:bg-"]) {
+  background-color: var(--color-slate-600) !important;
+}
+
+/* Table pagination button override for non-active buttons */
+.dark .bg-white.text-gray-700 {
+  background-color: var(--color-slate-700) !important;
+  color: var(--color-slate-200) !important;
+}
+
+/* Style form elements for dark mode */
+.dark input,
+.dark select,
+.dark textarea {
+  background-color: var(--color-slate-700) !important;
+  color: var(--color-white) !important;
+  border-color: var(--color-slate-600) !important;
+}
+
+.dark input::placeholder {
+  color: var(--color-slate-400) !important;
+}
+
+/* Soften structural borders in dark mode */
+.dark .border,
+.dark .border-t,
+.dark .border-b,
+.dark .border-l,
+.dark .border-r {
+  border-color: var(--color-slate-700) !important;
+}

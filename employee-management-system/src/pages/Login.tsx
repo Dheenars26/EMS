@@ -1,10 +1,12 @@
 import { useState } from "react"
 import { useAuth } from "../context/AuthContext"
 import { useNavigate } from "react-router-dom"
+import { useToast } from "../context/ToastContext"
 
 function Login() {
   const { login } = useAuth()
-  const navigate=useNavigate()
+  const { showToast } = useToast()
+  const navigate = useNavigate()
 
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
@@ -15,6 +17,7 @@ function Login() {
 
     if (email === "" || password === "") {
       setError("Email and password are required")
+      
       return
     }
 
@@ -22,13 +25,17 @@ function Login() {
 
     if (!success) {
       setError("Invalid email or password")
+      showToast("Invalid email or password", "error")
       return
     }
-    navigate("/dashboard")
-    alert("Login successful")
+    showToast("Login successful", "success")
+    setTimeout(() => {
+      navigate("/dashboard")
+    }, 1000)
   }
 
   return (
+    <>
     <main className="min-h-screen flex items-center justify-center bg-gray-100 px-4">
       <section className="w-full max-w-sm bg-white p-6 rounded-xl shadow">
         <h1 className="text-2xl font-bold text-center text-gray-800">
@@ -83,6 +90,7 @@ function Login() {
         </form>
       </section>
     </main>
+    </>
   )
 }
 

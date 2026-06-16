@@ -1,23 +1,33 @@
 import { useEffect, useState } from "react"
 import type { Employee } from "../types"
 import { getEmployees } from "../services/api"
+import { useToast } from "../context/ToastContext"
 
 function Dashboard() {
   const [employees, setEmployees] = useState<Employee[]>([])
   const [loading, setLoading] = useState(true)
+  const [error, setError] = useState<string | null>(null)
+  const { showToast } = useToast()
 
-  useEffect(() => {
-    async function loadEmployees() {
+  async function loadEmployees() {
+    try {
+      setLoading(true)
+      setError(null)
       const data = await getEmployees()
       setEmployees(data)
+    } catch (err: any) {
+      setError(err.message || "Failed to load dashboard data.")
+      showToast("Failed to load dashboard data.", "error")
+    } finally {
       setLoading(false)
     }
+  }
 
+  useEffect(() => {
     loadEmployees()
   }, [])
 
   const totalEmployees = employees.length
-
   const activeEmployees = employees.filter(
     (employee) => employee.status === "Active"
   ).length
@@ -27,7 +37,25 @@ function Dashboard() {
   ).size
 
   if (loading) {
-    return <p>Loading dashboard...</p>
+    return (
+      <div className="flex items-center justify-center py-10 dark:text-white">
+        <p>Loading dashboard...</p>
+      </div>
+    )
+  }
+
+  if (error) {
+    return (
+      <div className="text-center py-10 bg-white rounded-xl shadow p-6 dark:bg-slate-800 dark:text-white">
+        <p className="text-red-500 font-semibold mb-4">{error}</p>
+        <button
+          onClick={loadEmployees}
+          className="rounded-lg bg-blue-600 px-4 py-2 text-white hover:bg-blue-700"
+        >
+          Try Again
+        </button>
+      </div>
+    )
   }
 
   return (
@@ -72,8 +100,7 @@ function Dashboard() {
           {employees.slice(0, 3).map((employee) => (
             <li
               key={employee.id}
-              className="border-b pb-2 text-gray-700"
-            >
+              className="border-b pb-2 text-gray-700">
               {employee.name} joined as {employee.role}
             </li>
           ))}

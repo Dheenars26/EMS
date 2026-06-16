@@ -9,7 +9,7 @@ export interface User {
 }
 
 export interface Employee {
-  id: number
+  id: number | string
   name: string
   email: string
   department: string
@@ -23,4 +23,10 @@ export interface Employee {
 export interface Department {
   id: number
   name: string
+}
+
+export interface ApiResponse<T> {
+  data: T
+  status: number
+  message?: string
 }

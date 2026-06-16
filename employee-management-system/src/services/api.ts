@@ -2,16 +2,35 @@ import type { Employee } from "../types"
 
 const BASE_URL = "http://localhost:3001"
 
+async function handleResponse(response: Response) {
+  if (!response.ok) {
+    let errorMessage = `API Error: Status ${response.status}`
+    try {
+      const errorData = await response.json()
+      if (errorData && errorData.message) {
+        errorMessage = errorData.message
+      }
+    } catch {
+      try {
+        const text = await response.text()
+        if (text) errorMessage = text
+      } catch {
+        errorMessage = `API Error: Status ${response.status} (No response details available)`
+      }
+    }
+    throw new Error(errorMessage)
+  }
+  return response.json()
+}
+
 export async function getEmployees() {
   const response = await fetch(`${BASE_URL}/employees`)
-  const data = await response.json()
-  return data
+  return handleResponse(response)
 }
 
 export async function getEmployee(id: string) {
   const response = await fetch(`${BASE_URL}/employees/${id}`)
-  const data = await response.json()
-  return data
+  return handleResponse(response)
 }
 
 export async function addEmployee(employee: Employee) {
@@ -22,9 +41,7 @@ export async function addEmployee(employee: Employee) {
     },
     body: JSON.stringify(employee),
   })
-
-  const data = await response.json()
-  return data
+  return handleResponse(response)
 }
 
 export async function updateEmployee(id: string, employee: Employee) {
@@ -35,13 +52,14 @@ export async function updateEmployee(id: string, employee: Employee) {
     },
     body: JSON.stringify(employee),
   })
-
-  const data = await response.json()
-  return data
+  return handleResponse(response)
 }
 
-export async function deleteEmployee(id: number) {
-  await fetch(`${BASE_URL}/employees/${id}`, {
+export async function deleteEmployee(id: number | string) {
+  const response = await fetch(`${BASE_URL}/employees/${id}`, {
     method: "DELETE",
   })
+  if (!response.ok) {
+    throw new Error(`Failed to delete employee. Status ${response.status}`)
+  }
 }

@@ -1,7 +1,7 @@
 {
   "employees": [
     {
-      "id": 1,
+      "id": "1",
       "name": "Dheena R S",
       "email": "dheena@example.com",
       "department": "Engineering",
@@ -12,7 +12,7 @@
       "location": "Coimbatore"
     },
     {
-      "id": 2,
+      "id": "2",
       "name": "Priya Kumar",
       "email": "priya@example.com",
       "department": "HR",
@@ -23,29 +23,74 @@
       "location": "Chennai"
     },
     {
-      "id": 3,
+      "id": "3",
       "name": "Arun Raj",
       "email": "arun@example.com",
       "department": "Sales",
       "role": "Sales Executive",
-      "status": "Inactive",
+      "status": "Active",
       "joinDate": "2024-09-15",
       "phone": "9876500002",
       "location": "Salem"
+    },
+    {
+      "id": "4",
+      "name": "Vijay C",
+      "email": "vijay@gmail.com",
+      "department": "Engineering",
+      "role": "software Developer",
+      "status": "Active",
+      "joinDate": "15-06-2026",
+      "phone": "9876543210",
+      "location": "Dharmapuri"
+    },
+    {
+      "id": "5",
+      "name": "Tommy",
+      "email": "tommy@gmail.com",
+      "department": "Testing",
+      "role": "Software Testing",
+      "status": "Active",
+      "joinDate": "2026-06-16",
+      "phone": "9876543210",
+      "location": "Salem"
+    },
+    {
+      "id": "6",
+      "name": "Lokesh M",
+      "email": "lokesh@gmail.com",
+      "department": "Engineering",
+      "role": "software Developer",
+      "status": "Active",
+      "joinDate": "2026-06-12",
+      "phone": "9876543210",
+      "location": "Chennai"
+    },
+    {
+      "id": "7",
+      "name": "John ",
+      "email": "john@gmail.com",
+      "department": "Engineering",
+      "role": "software Developer",
+      "status": "Active",
+      "joinDate": "2026-06-12",
+      "phone": "9876543210",
+      "location": "Chennai"
     }
   ],
   "departments": [
     {
-      "id": 1,
+      "id": "1",
       "name": "Engineering"
     },
     {
-      "id": 2,
+      "id": "2",
       "name": "HR"
     },
     {
-      "id": 3,
+      "id": "3",
       "name": "Sales"
     }
-  ]
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }

@@ -1,8 +1,14 @@
 import { useNavigate } from "react-router-dom"
 import { useAuth } from "../context/AuthContext"
+import { useTheme } from "../context/ThemeContext"
 
-function Topbar() {
+interface TopbarProps {
+  onToggleSidebar: () => void
+}
+
+function Topbar({ onToggleSidebar }: TopbarProps) {
   const { user, logout } = useAuth()
+  const { theme, toggleTheme } = useTheme()
   const navigate = useNavigate()
 
   function handleLogout() {
@@ -11,17 +17,47 @@ function Topbar() {
   }
 
   return (
-    <header className="bg-white shadow px-6 py-4 flex justify-between">
-      <h2 className="font-semibold">
-        Employee Management System
-      </h2>
+    <header className="bg-white px-4 py-4 shadow flex items-center justify-between dark:bg-slate-800 dark:text-white sm:px-6">
+      <div className="flex items-center gap-3">
+        {/* Hamburger menu button visible only on mobile */}
+        <button
+          onClick={onToggleSidebar}
+          className="text-gray-600 hover:text-gray-900 focus:outline-none md:hidden dark:text-gray-300 dark:hover:text-white"
+          aria-label="Toggle Sidebar"
+        >
+          <svg
+            className="h-6 w-6"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={2}
+              d="M4 6h16M4 12h16M4 18h16"
+            />
+          </svg>
+        </button>
 
-      <div className="flex gap-4 items-center">
-        <p>{user?.name}</p>
+        <h2 className="font-semibold text-sm sm:text-base truncate max-w-[150px] sm:max-w-none">
+          Employee Management System
+        </h2>
+      </div>
+
+      <div className="flex items-center gap-2 sm:gap-4 text-xs sm:text-sm">
+        <button
+          onClick={toggleTheme}
+          className="rounded bg-gray-100 px-2 py-1 dark:bg-slate-700 sm:px-3"
+        >
+          {theme === "light" ? "Dark" : "Light"}
+        </button>
+
+        <p className="hidden sm:block truncate max-w-[100px] md:max-w-none">{user?.name}</p>
 
         <button
           onClick={handleLogout}
-          className="bg-red-500 text-white px-3 py-1 rounded"
+          className="rounded bg-red-500 px-2 py-1 text-white hover:bg-red-600 sm:px-3"
         >
           Logout
         </button>

@@ -4,17 +4,10 @@ import ProtectedRoute from "./ProtectedRoute"
 import Layout from "../layout/Layout"
 import NotFound from "../pages/NotFound"
 import Dashboard from "../pages/Dashboard"
-function EmployeeList() {
-  return <h1 className="text-2xl font-bold">Employee List Page</h1>
-}
+import EmployeeList from "../pages/EmployeeList"
+import EmployeeProfile from "../pages/EmployeeProfile"
+import AdminPanel from "../pages/AdminPanel"
 
-function EmployeeProfile() {
-  return <h1 className="text-2xl font-bold">Employee Profile Page</h1>
-}
-
-function AdminPanel() {
-  return <h1 className="text-2xl font-bold">Admin Panel Page</h1>
-}
 
 function AppRouter() {
   return (
@@ -34,7 +27,7 @@ function AppRouter() {
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/employees" element={<EmployeeList />} />
           <Route path="/employees/:id" element={<EmployeeProfile />} />
-          <Route path="/admin" element={<AdminPanel />} />
+          <Route path="/admin" element={<ProtectedRoute adminOnly><AdminPanel /></ProtectedRoute>} />
         </Route>
         <Route path="*" element={<NotFound/>}/>
       </Routes>

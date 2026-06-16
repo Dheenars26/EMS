@@ -4,6 +4,7 @@ interface ButtonProps {
   type?: "button" | "submit"
   variant?: "primary" | "danger" | "ghost"
   disabled?: boolean
+  className?: string
 }
 
 function Button({
@@ -12,6 +13,7 @@ function Button({
   type = "button",
   variant = "primary",
   disabled = false,
+  className = "",
 }: ButtonProps) {
   let buttonStyle = "bg-blue-600 text-white hover:bg-blue-700"
 
@@ -28,7 +30,7 @@ function Button({
       type={type}
       onClick={onClick}
       disabled={disabled}
-      className={`px-4 py-2 rounded-lg font-medium transition ${buttonStyle} disabled:opacity-50`}
+      className={`px-4 py-2 rounded-lg font-medium transition ${buttonStyle} disabled:opacity-50 ${className}`}
     >
       {children}
     </button>
