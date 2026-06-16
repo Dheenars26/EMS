@@ -1,4 +1,4 @@
-import type { Employee } from "../types"
+import type { Employee, Department } from "../types"
 
 const BASE_URL = "http://localhost:3001"
 
@@ -62,4 +62,20 @@ export async function deleteEmployee(id: number | string) {
   if (!response.ok) {
     throw new Error(`Failed to delete employee. Status ${response.status}`)
   }
+}
+
+export async function getDepartments() {
+  const response = await fetch(`${BASE_URL}/departments`)
+  return handleResponse(response)
+}
+
+export async function addDepartment(department: Department) {
+  const response = await fetch(`${BASE_URL}/departments`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(department),
+  })
+  return handleResponse(response)
 }

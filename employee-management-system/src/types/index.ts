@@ -21,7 +21,7 @@ export interface Employee {
 }
 
 export interface Department {
-  id: number
+  id: number | string
   name: string
 }
 

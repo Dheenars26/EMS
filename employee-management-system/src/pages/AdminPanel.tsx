@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react"
 import type { Employee, Department } from "../types"
-import { addEmployee, deleteEmployee, getEmployees } from "../services/api"
+import { addEmployee, deleteEmployee, getEmployees, getDepartments, addDepartment } from "../services/api"
 import Button from "../components/Button"
 import Badge from "../components/Badge"
 import { useToast } from "../context/ToastContext"
@@ -19,11 +19,7 @@ const emptyEmployee: Employee = {
 
 function AdminPanel() {
   const [employees, setEmployees] = useState<Employee[]>([])
-  const [departments, setDepartments] = useState<Department[]>([
-    { id: 1, name: "Engineering" },
-    { id: 2, name: "HR" },
-    { id: 3, name: "Sales" },
-  ])
+  const [departments, setDepartments] = useState<Department[]>([])
 
   const [formData, setFormData] = useState<Employee>(emptyEmployee)
   const [deleteId, setDeleteId] = useState<number | string | null>(null)
@@ -32,11 +28,25 @@ function AdminPanel() {
 
   useEffect(() => {
     loadEmployees()
+    loadDepartments()
   }, [])
 
   async function loadEmployees() {
-    const data = await getEmployees()
-    setEmployees(data)
+    try {
+      const data = await getEmployees()
+      setEmployees(data)
+    } catch (err) {
+      showToast("Failed to load employees list.", "error")
+    }
+  }
+
+  async function loadDepartments() {
+    try {
+      const data = await getDepartments()
+      setDepartments(data)
+    } catch (err) {
+      showToast("Failed to load departments list.", "error")
+    }
   }
 
   function handleChange(e: React.ChangeEvent<HTMLInputElement>) {
@@ -85,19 +95,24 @@ function AdminPanel() {
     }
   }
 
-  function handleAddDepartment(e: React.FormEvent) {
+  async function handleAddDepartment(e: React.FormEvent) {
     e.preventDefault()
 
     if (newDepartment.trim() === "") return
 
     const department = {
-      id: Date.now(),
+      id: String(Date.now()),
       name: newDepartment,
     }
 
-    setDepartments([...departments, department])
-    setNewDepartment("")
-    showToast("Department added successfully!", "success")
+    try {
+      const savedDept = await addDepartment(department)
+      setDepartments([...departments, savedDept])
+      setNewDepartment("")
+      showToast("Department added successfully!", "success")
+    } catch (err) {
+      showToast("Failed to add department.", "error")
+    }
   }
 
   return (
