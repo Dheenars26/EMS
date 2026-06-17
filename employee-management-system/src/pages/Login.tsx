@@ -2,6 +2,7 @@ import { useState } from "react"
 import { useAuth } from "../context/AuthContext"
 import { useNavigate } from "react-router-dom"
 import { useToast } from "../context/ToastContext"
+import Spinner from "../components/Spinner"
 
 function Login() {
   const { login } = useAuth()
@@ -11,6 +12,7 @@ function Login() {
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
   const [error, setError] = useState("")
+  const [isLoading, setIsLoading] = useState(false)
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
@@ -28,6 +30,7 @@ function Login() {
       showToast("Invalid email or password", "error")
       return
     }
+    setIsLoading(true)
     showToast("Login successful", "success")
     setTimeout(() => {
       navigate("/dashboard")
@@ -55,8 +58,9 @@ function Login() {
             <input
               type="email"
               value={email}
+              disabled={isLoading}
               onChange={(e) => setEmail(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 outline-none focus:border-blue-500"
+              className="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 outline-none focus:border-blue-500 disabled:bg-gray-100 disabled:cursor-not-allowed"
               placeholder="Enter email"
             />
           </div>
@@ -69,8 +73,9 @@ function Login() {
             <input
               type="password"
               value={password}
+              disabled={isLoading}
               onChange={(e) => setPassword(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 outline-none focus:border-blue-500"
+              className="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 outline-none focus:border-blue-500 disabled:bg-gray-100 disabled:cursor-not-allowed"
               placeholder="Enter password"
             />
           </div>
@@ -83,9 +88,17 @@ function Login() {
 
           <button
             type="submit"
-            className="w-full rounded-lg bg-blue-600 py-2 text-white font-medium hover:bg-blue-700"
+            disabled={isLoading}
+            className="w-full flex justify-center items-center gap-2 rounded-lg bg-blue-600 py-2 text-white font-medium hover:bg-blue-700 disabled:bg-blue-400 disabled:cursor-not-allowed"
           >
-            Login
+            {isLoading ? (
+              <>
+                <Spinner />
+                <span>Logging in...</span>
+              </>
+            ) : (
+              "Login"
+            )}
           </button>
         </form>
       </section>

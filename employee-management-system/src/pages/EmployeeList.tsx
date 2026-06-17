@@ -18,6 +18,7 @@ function EmployeeList() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
   const [search, setSearch] = useState("")
+  const [sortField, setSortField] = useState<"name" | "department">("name")
   const [sortOrder, setSortOrder] = useState<"asc" | "desc">("asc")
   const [currentPage, setCurrentPage] = useState(1)
   const { showToast } = useToast()
@@ -52,13 +53,24 @@ function EmployeeList() {
           .includes(debouncedSearch.toLowerCase())
       )
       .sort((a, b) => {
-        if (sortOrder === "asc") {
-          return a.name.localeCompare(b.name)
+        const valA = a[sortField] || ""
+        const valB = b[sortField] || ""
+        const comparison = valA.localeCompare(valB)
+        if (comparison !== 0) {
+          return sortOrder === "asc" ? comparison : -comparison
         }
-
-        return b.name.localeCompare(a.name)
+        return a.name.localeCompare(b.name)
       })
-  }, [employees, debouncedSearch, sortOrder])
+  }, [employees, debouncedSearch, sortField, sortOrder])
+
+  function handleSort(field: "name" | "department") {
+    if (sortField === field) {
+      setSortOrder(sortOrder === "asc" ? "desc" : "asc")
+    } else {
+      setSortField(field)
+      setSortOrder("asc")
+    }
+  }
 
   const totalPages = Math.ceil(filteredEmployees.length / employeesPerPage)
 
@@ -100,15 +112,6 @@ function EmployeeList() {
             Manage and view employee details
           </p>
         </div>
-
-        <button
-          onClick={() =>
-            setSortOrder(sortOrder === "asc" ? "desc" : "asc")
-          }
-          className="w-full sm:w-auto rounded-lg bg-blue-600 px-4 py-2 text-white hover:bg-blue-700"
-        >
-          Sort: {sortOrder}
-        </button>
       </div>
 
       <div className="mt-5">
@@ -124,7 +127,25 @@ function EmployeeList() {
     <EmptyState message="No employees found" />
   ) : (
     <Table
-      headers={["Name", "Email", "Department", "Role", "Status"]}
+      headers={[
+        {
+          label: "Name",
+          isSortable: true,
+          isSortActive: sortField === "name",
+          sortOrder: sortOrder,
+          onClick: () => handleSort("name"),
+        },
+        "Email",
+        {
+          label: "Department",
+          isSortable: true,
+          isSortActive: sortField === "department",
+          sortOrder: sortOrder,
+          onClick: () => handleSort("department"),
+        },
+        "Role",
+        "Status",
+      ]}
       loading={loading}
     >
       {currentEmployees.map((employee) => (
